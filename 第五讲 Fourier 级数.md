@@ -350,9 +350,7 @@ $$
 
 #### 命题：平移后的 Fourier 级数
 
-内容：
-
-- 设 $2l$ 周期函数 $f$ 的 Fourier 级数为
+内容：设 $2l$ 周期函数 $f$ 的 Fourier 级数为
 
 $$
 f(x) \sim \frac{a_0}{2} + \sum_{n = 1}^{+\infty} \left( a_n \cos \frac{n \pi x}{l} + b_n \sin \frac{n \pi x}{l} \right)
@@ -384,30 +382,31 @@ $$
 \lim_{\lambda \to +\infty} \int_a^b f(x) \sin \lambda x \text{d} x = 0, \quad \lim_{\lambda \to +\infty} \int_a^b f(x) \cos \lambda x \text{d} x = 0
 $$
 
-证明：这里我们只补充广义绝对可积的情形。不失一般性地，假设 $a$ 为唯一瑕点。
+证明：
 
-任给 $\epsilon > 0$，由广义绝对可积可知
+- 这里我们只补充广义绝对可积的情形。不失一般性地，假设 $a$ 为唯一瑕点。
+- 任给 $\epsilon > 0$，由广义绝对可积可知
 
 $$
 \exists \delta \in (0, b - a), \text{s.t. } \int_a^{a + \delta} |f(x)| \text{d} x < \frac{\epsilon}{2}
 $$
 
-因此任给 $\lambda \in \mathbb{R}$，皆有
+- 因此任给 $\lambda \in \mathbb{R}$，皆有
 
 $$
 \left| \int_a^{a + \delta} f(x) \sin \lambda x \text{d} x \right| \leq \int_a^{a + \delta} |f(x)| \text{d} x < \frac{\epsilon}{2}
 $$
 
-与此同时，由于 $f \in R[a + \delta, b]$，由 Riemann 可积情形的 Riemann-Lebesgue 引理可知
+- 与此同时，由于 $f \in R[a + \delta, b]$，由 Riemann 可积情形的 Riemann-Lebesgue 引理可知
 
 $$
 \exists \Lambda \in \mathbb{R}, \text{s.t. } \forall \lambda > \Lambda, \left| \int_{a + \delta}^b f(x) \sin \lambda x \text{d} x \right| < \frac{\epsilon}{2}
 $$
 
-因此对这些 $\lambda$ 也有
+- 因此对这些 $\lambda$ 也有
 
 $$
 \left| \int_a^b f(x) \sin \lambda x \text{d} x \right| \leq \left| \int_a^{a + \delta} f(x) \sin \lambda x \text{d} x \right| + \left| \int_{a + \delta}^b f(x) \sin \lambda x \text{d} x \right| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon
 $$
 
-由 $\epsilon$ 的任意性，明所欲证。
+- 由 $\epsilon$ 的任意性，明所欲证。
