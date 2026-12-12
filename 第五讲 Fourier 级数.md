@@ -670,11 +670,7 @@ $$
 
 #### 定理：分段可导条件
 
-内容：设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上分段可导，则
-
-$$
-S_n(x) \to \frac{1}{2} (f(x^+) + f(x^-)), \quad x \in \mathbb{R}
-$$
+内容：设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上分段可导，则 $S_n(x) \to \dfrac{1}{2} (f(x^+) + f(x^-)), x \in \mathbb{R}$。
 
 证明：
 
@@ -1232,7 +1228,7 @@ $$
 
 #### 引理：带权 Dirichlet 的一致版本
 
-内容：设 $f \in C[A, B]$ 单调递增，$A < a < b < B$，令 $h_0 = \min\{a - A, B - b\}$，则对任意固定的 $h^* \in (0, h_0]$，当 $p \to +\infty$ 有
+内容：设 $f \in C[A, B] \cap BV[A, B]$，$A < a < b < B$，令 $h_0 = \min(a - A, B - b)$，则对任意固定的 $h^* \in (0, h_0]$，当 $p \to +\infty$ 有
 
 $$
 \int_0^h f(x \pm t) \frac{\sin pt}{t} \text{d} t \rightrightarrows \frac{\pi}{2} f(x), x \in [a, b], h \in [h^*, h_0]
@@ -1240,7 +1236,7 @@ $$
 
 证明：
 
-- 令 $g_x(t) = f(x \pm t) - f(x)$，则
+- 首先考虑 $f$ 单调递增的情形。令 $g_x(t) = f(x \pm t) - f(x)$，则
 
 $$
 \begin{aligned}
@@ -1282,4 +1278,340 @@ $$
 
 - - 对第一项，注意 $\dfrac{1}{t} \in BV[\delta, h_0]$。将 $f$ 连续延拓，并将 $\dfrac{1}{t}$ 在 $[\delta, h_0]$ 外作有界变差延拓，使二者定义在同一个包含所需积分区间的公共区间上，即可由有界变差乘子引理得知该项关于 $x, h$ 一致趋于 $0$。
 - - 对第二项，由 $f$ 的有界性以及一致 Riemann-Lebesgue 引理对所有子区间 $[\delta, h] \subset [\delta, h_0]$ 的一致性，可知其也关于 $x, h$ 一致趋于 $0$。
-- 综上明所欲证。
+- 最后我们只需说明 $f$ 作为连续的有界变差函数可以分解为两个连续的单调递增函数之差。设 $F(x)$ 为 $f$ 在 $[A, x]$ 上的全变差函数，由于 $f \in C[A, B]$ 可知 $F \in C[A, B]$。由 $F$ 和 $g = F - f$ 在 $[A, B]$ 上单调递增，同时连续函数之差 $g \in C[A, B]$，即得 $f = F - g$ 满足条件。
+
+------
+
+接下来正式进入 Fourier 级数一致收敛性的讨论。
+
+设 $\varphi(x, t) = f(x + t) + f(x - t) - 2f(x)$，则一致收敛性有如下刻画
+
+$$
+S_n(x) \rightrightarrows f(x), x \in I \Leftrightarrow \lim_{n \to +\infty} \sup_{x \in I} \left| \int_0^{\pi} \varphi(x, t) D_n(t) \text{d} t \right| = 0
+$$
+
+同时，由于各 $S_n$ 连续，故上述一致收敛的必要条件为 $f \in C(I)$。
+
+#### 定理：一致 Dini 条件
+
+内容：设 $f$ 为 $2 \pi$ 周期函数，$f$ 在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积，$I$ 为有界闭区间，$f \in C(I)$。若存在 $h \in (0, \pi]$，使得瑕积分 $\displaystyle\int_0^h \frac{|\varphi(x, t)|}{t} \text{d} t$ 关于 $x \in I$ 一致收敛，则 $S_n(x) \rightrightarrows f(x), x \in I$。
+
+证明：
+
+- 任给 $\epsilon > 0$，由瑕积分 $\displaystyle\int_0^h \frac{|\varphi(x, t)|}{t} \text{d} t$ 关于 $x \in I$ 一致收敛可知
+
+$$
+\exists \delta \in (0, h), \text{s.t. } \sup_{x \in I} \int_0^{\delta} \frac{|\varphi(x, t)|}{t} \text{d} t < \epsilon
+$$
+
+- 对 $0 \leq t \leq \delta < h \leq \pi$，由割线放缩可知 $\sin \dfrac{t}{2} \geq \dfrac{t}{\pi}$，故固定 $n$ 时有
+
+$$
+\begin{aligned}
+& \sup_{x \in I} \left| \int_0^{\delta} \varphi(x, t) D_n(t) \text{d} t \right| \\
+\leq \ & \sup_{x \in I} \int_0^{\delta} |\varphi(x, t)| \frac{|\sin((n + \frac{1}{2}) t)|}{2 \pi \sin \frac{t}{2}} \text{d} t \\
+\leq \ & \sup_{x \in I} \int_0^{\delta} \frac{|\varphi(x, t)|}{2t} \text{d} t \\
+< \ & \frac{\epsilon}{2}
+\end{aligned}
+$$
+
+- 注意固定 $\delta$ 时 $w(t) = \dfrac{1}{2 \pi \sin \frac{t}{2}} \in BV[\delta, \pi]$。现展开 $\varphi$，分别对 $f(x + t), f(x - t), 1$ 应用带有界变差乘子 $w$ 的一致 Riemann-Lebesgue 引理。总之并由 $f$ 在 $I$ 上有界可知
+
+$$
+\lim_{n \to +\infty} \sup_{x \in I} \left| \int_{\delta}^{\pi} \varphi(x, t) w(t) \sin \left( \left( n + \frac{1}{2} \right) t \right) \text{d} t \right| = 0
+$$
+
+- 总之对充分大的 $n$ 有
+
+$$
+\sup_{x \in I} \left| \int_{\delta}^{\pi} \varphi(x, t) D_n(t) \text{d} t \right| = \sup_{x \in I} \left| \int_{\delta}^{\pi} \varphi(x, t) w(t) \sin \left( \left( n + \frac{1}{2} \right) t \right) \text{d} t \right| < \frac{\epsilon}{2}
+$$
+
+- 于是对这些 $n$ 成立
+
+$$
+\sup_{x \in I} \left| \int_0^{\pi} \varphi(x, t) D_n(t) \text{d} t \right| \leq \sup_{x \in I} \left| \int_0^{\delta} \varphi(x, t) D_n(t) \text{d} t \right| + \sup_{x \in I} \left| \int_{\delta}^{\pi} \varphi(x, t) D_n(t) \text{d} t \right| < \epsilon
+$$
+
+- 明所欲证。
+
+#### 定理：一致 Lipschitz 条件 / 一致 $\alpha$-Hölder 连续性条件
+
+内容：
+
+- 设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积，$I$ 为有界开区间。若存在 $L > 0, \alpha \in (0, 1]$，使得
+
+$$
+\forall x_1, x_2 \in I, |f(x_1) - f(x_2)| \leq L|x_1 - x_2|^{\alpha}
+$$
+
+- 则 $S_n(x)$ 在 $I$ 上内闭一致收敛到 $f(x)$。
+
+证明思路：任给 $I$ 的闭子区间 $J$，取足够小的 $\delta \in (0, \pi]$ 使得 $J$ 的边界向左、右各 $\delta$ 不会离开 $I$，随后容易证明 $J$ 满足一致 Dini 条件的使用前提。
+
+#### 定理：连续函数的有界变差条件
+
+内容：
+
+- 设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积。若 $f \in C[A, B] \cap BV[A, B]$，则 $S_n(x)$ 在 $(A, B)$ 上内闭一致收敛于 $f$。
+- 特别地，若 $f \in C[-\pi, \pi] \cap BV[-\pi, \pi]$，则 $S_n(x) \rightrightarrows f(x), x \in \mathbb{R}$。
+
+证明：
+
+- 任给 $[a, b] \subset (A, B)$，固定 $0 < h < \min(a - A, B - b, \pi)$，令 $H(x, t) = f(x + t) + f(x - t)$，则
+
+$$
+S_n(x) = \int_0^h H(x, t) D_n(t) \text{d} t + \int_h^{\pi} H(x, t) D_n(t) \text{d} t
+$$
+
+- 照例应用带有界变差乘子的一致 Riemann-Lebesgue 引理说明后者一致趋于 $0$。至于前者，照例通过
+
+$$
+r(t) = \frac{1}{2 \sin \frac{t}{2}} - \frac{1}{t} = \frac{t}{24} + O(t^3) \ (t \to 0)
+$$
+
+- 更换分母（自然令 $r(0) = 0$），得到
+
+$$
+\int_0^h H(x, t) D_n(t) \text{d} t = \frac{1}{\pi} \left( \int_0^h H(x, t) \frac{\sin((n + \frac{1}{2}) t)}{t} \text{d} t + \int_0^h H(x, t) r(t) \sin \left( \left( n + \frac{1}{2} \right) t \right) \text{d} t \right)
+$$
+
+- 其中由 $r \in C[0, h] \subset R[0, h]$ 可应用带 Riemann 可积乘子的一致 Riemann-Lebesgue 引理说明后者一致趋于 $0$，前者则只需应用带权 Dirichlet 的一致版本说明
+
+$$
+\int_0^h f(x \pm t) \frac{\sin((n + \frac{1}{2}) t)}{t} \text{d} t \rightrightarrows \frac{\pi}{2} f(x), x \in I
+$$
+
+- 特别地，若 $f \in C[-\pi, \pi] \cap BV[-\pi, \pi]$，由周期性可知 $f$ 在任意有限闭区间上连续且有界变差。任取 $A < -\pi, B > \pi$，则 $[-\pi, \pi] \subset (A, B)$，故由内闭一致收敛可知 $S_n(x) \rightrightarrows f(x), x \in [-\pi, \pi]$。再由 $S_n$ 与 $f$ 均以 $2 \pi$ 为周期，上述一致收敛性在 $\mathbb{R}$ 上成立，明所欲证。
+
+[例 11] 在 $[-\pi, \pi)$ 上令
+
+$$
+f(x) = \begin{cases}
+0, &\quad x = 0 \\
+\dfrac{1}{\log \frac{e}{|x|}}, &\quad |x| \in (0, 1] \\
+1, &\quad \text{otherwise}
+\end{cases}
+$$
+
+并 $2 \pi$ 周期延拓到 $\mathbb{R}$ 上。
+
+容易验证 $f \in C[-\pi, \pi]$，且在 $[-\pi, \pi]$ 上分段单调，总之 $f \in C[-\pi, \pi] \cap BV[-\pi, \pi]$，故 $S_n(x) \rightrightarrows f(x), x \in \mathbb{R}$，但任给 $h \in (0, 1]$，瑕积分
+
+$$
+\begin{aligned}
+& \int_0^h \frac{|\varphi(0, t)|}{t} \text{d} t \\
+= \ & \int_0^h \frac{2}{t \log \frac{e}{|t|}} \text{d} t \\
+= \ & 2\int_{\log \frac{e}{h}}^{+\infty} \frac{1}{u} \text{d} u &\quad \left( \text{换元 } u = \log \frac{e}{t} \right) \\
+= \ & +\infty
+\end{aligned}
+$$
+
+发散，故 $f$ 不适用一致 Dini 条件。这意味着一致 Dini 条件不必要。
+
+### Fourier 级数的积分与微分
+
+#### 定理：逐项积分公式
+
+内容：
+
+- 设 $f$ 为 $2 \pi$ 周期函数，$f$ 在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积，若 $f(x) \sim \dfrac{a_0}{2} + \displaystyle\sum_{k = 1}^{+\infty} (a_k \cos kx + b_k \sin kx)$，则对 $x \in [-\pi, \pi]$ 有
+
+$$
+\int_0^x f(t) \text{d} t = \frac{a_0}{2} x + \sum_{k = 1}^{+\infty} \left( \frac{a_k}{k} \sin kx + \frac{b_k}{k} (1 - \cos kx) \right)
+$$
+
+- 特别地，数项级数 $\displaystyle\sum_{k = 1}^{+\infty} \frac{b_k}{k}$ 总是收敛。
+
+> _Rmk._ 注意这里对 Fourier 级数本身的敛散性没有限制！
+
+证明：
+
+- 令 $q(x) = f(x) - \dfrac{a_0}{2}$（_即减去函数在一个周期上的平均值_），则 $q$ 为 $2 \pi$ 周期函数，且在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积。令
+
+$$
+U(x) = \int_0^x f(t) \text{d} t, \quad F(x) = \int_0^x q(t) \text{d} t = U(x) - \frac{a_0}{2} x
+$$
+
+- 则：
+- - (1) $F$ 为 $2 \pi$ 周期函数：
+
+$$
+F(x + 2 \pi) - F(x) = \int_x^{x + 2 \pi} f(t) \text{d} t - a_0 \pi = 0
+$$
+
+- - (2) $F \in C[-\pi, \pi]$：由 $q$ 的（广义绝对）可积性可知
+
+$$
+\varlimsup_{h \to 0} |F(x + h) - F(x)| = \varlimsup_{h \to 0} \left| \int_x^{x + h} q(t) \text{d} t \right| \leq \varlimsup_{h \to 0} \int_{\min(x, x + h)}^{\max(x, x + h)} |q(t)| \text{d} t = 0
+$$
+
+- - (3) $F \in BV[-\pi, \pi]$：任给 $[-\pi, \pi]$ 的分割 $-\pi = x_0 < \cdots < x_n = \pi$，有
+
+$$
+\sum_{i = 1}^n |F(x_i) - F(x_{i - 1})| \leq \sum_{i = 1}^n \int_{x_{i - 1}}^{x_i} |q(t)| \text{d} t = \int_{-\pi}^{\pi} |q(t)| \text{d} t
+$$
+
+- - 由 $q$ 的（广义绝对）可积性可见变差有公共有限上界 $\displaystyle\int_{-\pi}^{\pi} |q(t)| \text{d} t < +\infty$，故 $F \in BV[-\pi, \pi]$。
+- 综上，设 $F$ 的 Fourier 系数为 $A_0, (A_k)_{k \in \mathbb{N}_+}, (B_k)_{k \in \mathbb{N}_+}$，由连续函数的有界变差条件可知
+
+$$
+\frac{A_0}{2} + \sum_{k = 1}^{+\infty} (A_k \cos kx + B_k \sin kx) \rightrightarrows F(x), x \in \mathbb{R}
+$$
+
+- 接下来只需确定这些系数的值。对 $k \in \mathbb{N}_+$，由广义分部积分公式可知
+
+$$
+\begin{aligned}
+A_k &= \frac{1}{\pi} \int_{-\pi}^{\pi} F(t) \cos kt \text{d} t = \frac{1}{\pi} \left( \left| F(t) \frac{\sin kt}{k} \right|_{-\pi}^{\pi} - \int_{-\pi}^{\pi} q(t) \frac{\sin kt}{k} \text{d} t \right) = -\frac{b_k}{k} \\
+B_k &= \frac{1}{\pi} \int_{-\pi}^{\pi} F(t) \sin kt \text{d} t = \frac{1}{\pi} \left( \left| F(t) \frac{-\cos kt}{k} \right|_{-\pi}^{\pi} - \int_{-\pi}^{\pi} q(t) \frac{-\cos kt}{k} \text{d} t \right) = \frac{a_k}{k} \\
+\end{aligned}
+$$
+
+- 同时令 $x = 0$ 可知 $0 = F(0) = \dfrac{A_0}{2} + \displaystyle\sum_{k = 1}^{+\infty} A_k$，代入即得
+
+$$
+A_0 = 2 \sum_{k = 1}^{+\infty} \frac{b_k}{k}
+$$
+
+- 其中等号右侧的数项级数收敛。总之有
+
+$$
+\int_0^x f(t) \text{d} t = F(x) + \frac{a_0}{2} x = \frac{a_0}{2} x + \sum_{k = 1}^{+\infty} \left( \frac{a_k}{k} \sin kx + \frac{b_k}{k} (1 - \cos kx) \right)
+$$
+
+#### 定理：逐项微分的系数公式
+
+内容：设 $f$ 为 $2 \pi$ 周期函数，$f \in C[-\pi, \pi]$，且 $f$ 在 $[-\pi, \pi]$ 上至多有有限个点不可导。将导函数 $f'$ 在这些点任意取值后，设其在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积。若 $f(x) \sim \dfrac{a_0}{2} + \displaystyle\sum_{k = 1}^{+\infty} (a_k \cos kx + b_k \sin kx)$，则
+
+$$
+f'(x) \sim \sum_{k = 1}^{+\infty} (kb_k \cos kx - ka_k \sin kx)
+$$
+
+> _Rmk._ 注意这里没有断言右侧级数逐点收敛到 $f'$！
+
+证明：
+
+- 记补充定义后的 $f'$ 为 $g$。首先以 $f$ 的不可导点和 $g$ 的瑕点分界，在每个小区间内部的紧子区间上应用 Newton-Leibniz 公式，再命端点趋向分点，由 $g$ 的（广义绝对）可积性，逐段相加即得
+
+$$
+\forall [u, v] \subset [-\pi, \pi], f(v) - f(u) = \int_u^v g(t) \text{d} t
+$$
+
+- 设 $g$ 的 Fourier 系数为 $A_0, (A_k)_{k \in \mathbb{N}_+}, (B_k)_{k \in \mathbb{N}_+}$，则
+
+$$
+A_0 = \frac{1}{\pi} \int_{-\pi}^{\pi} g(t) \text{d} t = \frac{f(\pi) - f(-\pi)}{\pi} = 0
+$$
+
+- 同时由广义分部积分公式可知
+
+$$
+\begin{aligned}
+A_k &= \frac{1}{\pi} \int_{-\pi}^{\pi} g(t) \cos kt \text{d} t = \frac{1}{\pi} \left( \left. f(t) \cos kt \right|_{-\pi}^{\pi} - \int_{-\pi}^{\pi} f(t) \cdot (-k \sin kt) \text{d} t \right) = kb_k \\
+B_k &= \frac{1}{\pi} \int_{-\pi}^{\pi} g(t) \sin kt \text{d} t = \frac{1}{\pi} \left( \left. f(t) \sin kt \right|_{-\pi}^{\pi} - \int_{-\pi}^{\pi} f(t) \cdot (k \cos kt) \text{d} t \right) = -ka_k \\
+\end{aligned}
+$$
+
+- 总之有
+
+$$
+g(x) \sim \sum_{k = 1}^{+\infty} (kb_k \cos kx - ka_k \sin kx)
+$$
+
+#### 定理：逐项微分收敛的条件
+
+内容：
+
+- 设 $f$ 为 $2 \pi$ 周期函数，$f \in C[-\pi, \pi] \cap D[-\pi, \pi]$，若下列条件之一成立：
+- - (1) $f' \in C[-\pi, \pi] \cap BV[-\pi, \pi]$；
+- - (2) $f' \in D[-\pi, \pi]$ 且 $f'' \in R[-\pi, \pi]$。
+- 则
+
+$$
+\sum_{k = 1}^{+\infty} (kb_k \cos kx - ka_k \sin kx) \rightrightarrows f'(x), x \in \mathbb{R}
+$$
+
+> _Rmk._ 此处 $D[-\pi, \pi]$ 在周期接缝处指**双侧**可导。
+
+证明：
+
+- (1) 由 $f$ 为 $2 \pi$ 周期函数可知 $f'$ 也为 $2 \pi$ 周期函数，故对 $f'$ 应用连续函数的有界变差条件即可说明一致收敛性，再由逐项微分的系数公式即得 $f'$ 的 Fourier 级数的各项系数。
+- (2) 由 $f'' \in R[-\pi, \pi]$ 可知 $f''$ 有界，于是 $f'$ 在 $[-\pi, \pi]$ 上 Lipschitz 连续、进而有界变差，后同 (1)。
+
+### Fourier 级数的均方收敛
+
+#### 定义：平方可积
+
+设 $f$ 在有限区间 $[a, b]$ 上去掉至多有限个瑕点后 Riemann 可积。称 $f$ 平方可积，若 $\displaystyle\int_a^b f^2(x) \text{d} x$ 为 Riemann 积分或存在且有限的瑕积分，此时令
+
+$$
+\|f\|_2 \triangleq \sqrt{\int_a^b f^2(x) \text{d} x}
+$$
+
+并记作 $f \in L^2[a, b]$。不难发现：
+
+- (1) 由于 $f \in R[a, b]$ 蕴涵 $f^2 \in R[a, b]$，可见 Riemann 可积函数也平方可积。
+- (2) 由于 $|f(x)| \leq \dfrac{f^2(x) + 1}{2}$，可见平方可积函数也绝对可积。
+
+#### 定义：均方收敛
+
+设 $\{f_n\} \subset L^2[a, b]$，$f \in L^2[a, b]$，称 $f_n$ 均方收敛于 $f$，若
+
+$$
+\lim_{n \to +\infty} \int_a^b (f_n(x) - f(x))^2 \text{d} x = 0
+$$
+
+记作 $f_n(x) \to f(x) \text{ in } L^2[a, b]$。
+
+#### 引理：平方可积函数的和与积
+
+内容：设 $f, g \in L^2[a, b]$，则：
+
+- (1) $\forall \alpha, \beta \in \mathbb{R}, \alpha f + \beta g \in L^2[a, b]$。
+- (2) $fg$ 在 $[a, b]$ 上绝对可积。
+
+证明思路：
+
+- (1) $(\alpha f + \beta g)^2 \leq 2(\alpha^2 f^2 + \beta^2 g^2)$。
+- (2) $|fg| \leq \dfrac{f^2 + g^2}{2}$。
+
+#### 引理：平方可积函数的 Cauchy 不等式
+
+内容：设 $f, g \in L^2[a, b]$，则
+
+$$
+\int_a^b |f(x) g(x)| \text{d} x \leq \|f\|_2 \cdot \|g\|_2
+$$
+
+证明：
+
+- 任给 $\lambda \in \mathbb{R}$，有
+
+$$
+0 \leq \int_a^b (\lambda |f(x)| - |g(x)|)^2 \text{d} x = \lambda^2 \|f\|_2^2 - 2 \lambda \int_a^b |f(x) g(x)| \text{d} x + \|g\|_2^2
+$$
+
+- 当 $\|f\|_2^2 > 0$，由判别式非正即证；当 $\|f\|_2^2 = 0$，由 $\lambda$ 的任意性即得 $\displaystyle\int_a^b |f(x) g(x)| \text{d} x = 0$。总之明所欲证。
+
+#### 引理：平方可积函数的 Minkowski 不等式
+
+内容：设 $f, g \in L^2[a, b]$，则
+
+$$
+\|f + g\|_2 \leq \|f\|_2 + \|g\|_2
+$$
+
+证明：
+
+$$
+\begin{aligned}
+\|f + g\|_2^2 &= \int_a^b (f(x) + g(x))^2 \text{d} x \\
+&= \int_a^b f(x)^2 \text{d} x + 2 \int_a^b f(x) g(x) \text{d} x + \int_a^b g(x)^2 \text{d} x \\
+&\leq \int_a^b f(x)^2 \text{d} x + 2 \int_a^b |f(x) g(x)| \text{d} x + \int_a^b g(x)^2 \text{d} x &\quad (fg \text{ 在 } [a, b] \text{ 上绝对可积}) \\
+&\leq \|f\|_2^2 + 2\|f\|_2 \cdot \|g\|_2 + \|g\|_2^2 &\quad (\text{Cauchy 不等式}) \\
+&= (\|f\|_2 + \|g\|_2)^2
+\end{aligned}
+$$
+
+- 开方即得 $\|f + g\|_2 \leq \|f\|_2 + \|g\|_2$。
