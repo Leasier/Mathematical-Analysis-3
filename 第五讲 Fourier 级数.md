@@ -538,10 +538,10 @@ $$
 - 任意给定 $\delta \in (0, \pi)$，注意函数 $\dfrac{G_{\eta}(t)}{2 \sin \frac{t}{2}}$ 在 $[\delta, \pi]$ 上 Riemann 可积或广义绝对可积，于是由 Riemann-Lebesgue 引理可知
 
 $$
-\lim_{n \to +\infty} \int_{\delta}^{\pi} D_n(t) \text{d} t = 0
+\lim_{n \to +\infty} \int_{\delta}^{\pi} G_{\eta}(t) D_n(t) \text{d} t = 0
 $$
 
-- 于是 $\displaystyle\lim_{n \to +\infty} S_n(x_0) = \eta$ 当且仅当 $\displaystyle\int_0^{\delta} G_{\eta}(t) D_n(t) \text{d} t = 0$，这只涉及 $f$ 在 $U(x_0, \delta)$ 上的取值。
+- 于是 $\displaystyle\lim_{n \to +\infty} S_n(x_0) = \eta$ 当且仅当 $\displaystyle\lim_{n \to +\infty} \int_0^{\delta} G_{\eta}(t) D_n(t) \text{d} t = 0$，这只涉及 $f$ 在 $U(x_0, \delta)$ 上的取值。
 
 #### 引理：带权分母替换
 
@@ -605,7 +605,7 @@ $$
 \begin{aligned}
 & \left| \int_0^{\rho} g(t) \frac{\sin \lambda t}{t} \text{d} t \right| \\
 = \ & \left| g(\rho) \int_{\xi}^{\rho} \frac{\sin \lambda t}{t} \text{d} t \right| \\
-= \ & |g(\rho)| \cdot \left| \int_{\lambda \xi}^{\lambda \rho} \frac{\sin \lambda u}{u} \text{d} u \right| &\quad (\text{换元 } u = \lambda t) \\
+= \ & |g(\rho)| \cdot \left| \int_{\lambda \xi}^{\lambda \rho} \frac{\sin u}{u} \text{d} u \right| &\quad (\text{换元 } u = \lambda t) \\
 < \ & \frac{\epsilon}{2M} \cdot M \\
 = \ & \frac{\epsilon}{2}
 \end{aligned}
@@ -897,3 +897,389 @@ x^2 = \frac{\pi^2}{3} + \sum_{n = 1}^{+\infty} \frac{4(-1)^n}{n^2} \cos nx, \qua
 $$
 
 两式在 $(0, \pi)$ 内给出同一个函数，在 $x = 0$ 处也都为 $0$，但在 $x = \pi$ 处正弦级数为 $0$、余弦级数为 $\pi^2$。
+
+------
+
+学习数列极限时，我们曾考虑过 **累计平均值**，Cauchy 命题指出原数列收敛时其累计平均数列收敛到同一值、反之则不然。那么对 Fourier 级数而言，若直接取 Dirichlet 核对应的 $S_n$ 不能保证收敛，那我们能考虑取其积累平均值吗？
+
+#### 定义：Fejér 和
+
+定义
+
+$$
+\tilde{S}_n(x) \triangleq \frac{1}{n + 1} \sum_{k = 0}^n S_k(x), \quad n \in \mathbb{N}
+$$
+
+其仍为次数不超过 $n$ 的三角多项式，称为 Fejér 和。
+
+#### 定义：Fejér 核
+
+下面像前面得到 Dirichlet 核一样，从部分和的平均值导出新的积分核。考虑交换有限求和与积分：
+
+$$
+\begin{aligned}
+\tilde{S}_n(x) &= \frac{1}{n + 1} \sum_{k = 0}^n \int_{-\pi}^{\pi} f(x + t) D_k(t) \text{d} t \\
+&= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x + t) \left( \frac{\pi}{n + 1} \sum_{k = 0}^n D_k(t) \right) \text{d} t \\
+&= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x + t) \Phi_n(t) \text{d} t
+\end{aligned}
+$$
+
+其中
+
+$$
+\Phi_n(t) = \frac{\pi}{n + 1} \sum_{k = 0}^n D_k(t)
+$$
+
+当 $t \in 2 \pi \mathbb{Z}$，$\Phi_n(t) = \dfrac{n + 1}{2}$；否则
+
+$$
+\begin{aligned}
+\Phi_n(t) &= \frac{\pi}{n + 1} \sum_{k = 0}^n \frac{\sin((k + \frac{1}{2}) t)}{2 \pi \sin \frac{t}{2}} \\
+&= \frac{1}{4(n + 1) \sin^2 \frac{t}{2}} \sum_{k = 0}^n \left( \cos kt - \cos((k + 1) t) \right) \\
+&= \frac{1}{4(n + 1) \sin^2 \frac{t}{2}} (1 - \cos((n + 1) t)) \\
+&= \frac{\sin^2 \frac{(n + 1) t}{2}}{2(n + 1) \sin^2 \frac{t}{2}}
+\end{aligned}
+$$
+
+这一族函数称为 Fejér 核。容易发现 $\Phi_n(t)$ **非负**；并为偶函数，于是有积分表示
+
+$$
+\tilde{S}_n(x) = \frac{1}{\pi} \int_0^{\pi} (f(x + t) + f(x - t)) \Phi_n(t) \text{d} t
+$$
+
+有关 Fejér 核的实际效果，我们也可以换一个视角：
+
+$$
+\tilde{S}_n(x) = \frac{a_0}{2} + \sum_{k = 1}^n \left( 1 - \frac{k}{n + 1} \right) (a_k \cos kx + b_k \sin kx)
+$$
+
+可见取平均值对尾部高频部分施加了逐渐减少的权重。
+
+#### 命题：Fejér 核的基本性质
+
+内容：
+
+- (1) $\displaystyle\int_{-\pi}^{\pi} \Phi_n(t) \text{d} t = \pi, \int_0^{\pi} \Phi_n(t) \text{d} t = \frac{\pi}{2}$。
+- (2) $\forall \delta \in (0, \pi), \displaystyle\sup_{\delta \leq |t| \leq \pi} \Phi_n(t) \leq \frac{1}{2(n + 1) \sin^2 \frac{\delta}{2}}$。
+- (3) $\forall \delta \in (0, \pi), \displaystyle\lim_{n \to +\infty} \int_{\delta}^{\pi} \Phi_n(t) \text{d} t = 0, \lim_{n \to +\infty} \int_0^{\delta} \Phi_n(t) \text{d} t = \frac{\pi}{2}$。
+
+证明：
+
+- (1) 取 $f \equiv 1$，得到 $S_n \equiv 1$，于是 $\tilde{S}_n \equiv 1$，也即 $\displaystyle\int_{-\pi}^{\pi} \Phi_n(t) \text{d} t = \pi$。再由偶性即得半周期上的结果。
+- (2) $\delta \leq |t| \leq \pi$ 时分子在 $[0, 1]$ 中、分母在 $\left[ \sin^2 \dfrac{\delta}{2}, 1 \right]$ 中，故有结论。
+- (3) 可以利用 (2) 的估计，也可以直接由 Dirichlet 核的集中性和 Cauchy 命题推出。
+
+#### Weierstrass 第二逼近定理
+
+内容：
+
+- 设 $f \in C(\mathbb{R})$ 为 $2 \pi$ 周期函数，则 $\tilde{S}_n(x) \rightrightarrows f(x), x \in \mathbb{R}$。
+- 特别地，任给 $\epsilon > 0$，存在形如 $\dfrac{\alpha_0}{2} + \displaystyle\sum_{k = 1}^n (\alpha_k \cos kx + \beta_k \sin kx)$ 的三角多项式 $T(x)$，使得 $\displaystyle\sup_{x \in \mathbb{R}} |T(x) - f(x)| < \epsilon$。
+
+证明：
+
+- 首先由 Fejér 核在一个周期上的积分可知
+
+$$
+\tilde{S}_n(x) - f(x) = \frac{1}{\pi} \int_{-\pi}^{\pi} (f(x + t) - f(x)) \Phi_n(t) \text{d} t
+$$
+
+- 由 $f$ 的连续性和周期性可知 $f$ 在 $\mathbb{R}$ 上一致连续且有界为 $M > 0$。
+- 任给 $\epsilon > 0$，由一致连续性取 $\delta \in (0, \pi)$，使得
+
+$$
+\forall |t| < \delta, \forall x \in \mathbb{R}, |f(x + t) - f(x)| < \frac{\epsilon}{3}
+$$
+
+- 将积分分为三段：
+- - (1) 对右边的一段 $I_{n, 1}(x) = \dfrac{1}{\pi} \displaystyle\int_{\delta}^{\pi} (f(x + t) - f(x)) \Phi_n(t) \text{d} t$ 有
+
+$$
+|I_{n, 1}(x)| \leq \frac{1}{\pi} \int_{\delta}^{\pi} |f(x + t) - f(x)| \Phi_n(t) \text{d} t \leq \frac{M}{(n + 1) \sin^2 \frac{\delta}{2}}
+$$
+
+- - (2) 对中间的一段 $I_{n, 2}(x) = \dfrac{1}{\pi} \displaystyle\int_{-\delta}^{\delta} (f(x + t) - f(x)) \Phi_n(t) \text{d} t$ 有
+
+$$
+|I_{n, 2}(x)| \leq \frac{1}{\pi} \int_{-\delta}^{\delta} |f(x + t) - f(x)| \Phi_n(t) \text{d} t < \frac{\epsilon}{3}
+$$
+
+- - (3) 对左边的一段 $I_{n, 3}(x) = \dfrac{1}{\pi} \displaystyle\int_{-\pi}^{-\delta} (f(x + t) - f(x)) \Phi_n(t) \text{d} t$，同 (1) 有
+
+$$
+|I_{n, 3}(x)| \leq \frac{M}{(n + 1) \sin^2 \frac{\delta}{2}}
+$$
+
+- 综上，令 $N = \left\lfloor \dfrac{3M}{\epsilon \sin^2 \frac{\delta}{2}} \right\rfloor$，则
+
+$$
+\forall n > N, \forall x \in \mathbb{R}, |\tilde{S}_n(x) - f(x)| \leq |I_{n, 1}(x) + I_{n, 2}(x) + I_{n, 3}(x)| < \frac{2M}{(n + 1) \sin^2 \frac{\delta}{2}} + \frac{\epsilon}{3} \leq \epsilon
+$$
+
+- 故 $\tilde{S}_n(x) \rightrightarrows f(x), x \in \mathbb{R}$；同时任取 $T = \tilde{S}_n \ (n > N)$ 即可。
+
+> _Rmk._ 相比 Dirichlet 核，Fejér 核的优势在于：由其非负性与归一性可统一控制靠近 $0$ 的部分的积分，而远离 $0$ 的部分则由核的一致衰减性控制。结合 $f$ 的一致连续性，即可得到 Fejér 和的一致收敛性。
+
+#### 推论：$2 \pi$ 周期上的三角多项式逼近
+
+内容：设 $f \in C[-\pi, \pi]$，则 $f$ 可被上述三角多项式在 $[-\pi, \pi]$ 上一致逼近，当且仅当 $f(\pi) = f(-\pi)$。
+
+证明：
+
+- 先证充分性。由于端点值相等，可作 $2 \pi$ 周期的连续延拓，对延拓后的函数应用第二逼近定理即可。
+- 再证必要性。任意这样的三角多项式 $T$ 都满足 $T(\pi) = T(-\pi)$，故对 $\epsilon > 0$ 对应的 $T$ 有
+
+$$
+|f(\pi) - f(-\pi)| \leq |T(\pi) - f(\pi)| + |T(-\pi) - f(-\pi)| < 2 \epsilon
+$$
+
+- 由 $\epsilon$ 的任意性即有 $f(\pi) = f(-\pi)$。
+
+> _Rmk._ 对于任意的 $f \in C[a, b]$，可取 $L > b - a$，将 $f$ 从 $[a, b]$ 连续延拓到 $[a, a + L]$ 上（如接上一段线性函数），再做 $L$-周期延拓，最后伸缩到 $2 \pi$ 周期后即可应用第二逼近定理。\
+> 对于周期延拓在端点处跳跃的 $f \in C[-\pi, \pi]$，取任意闭子区间 $I \subset (-\pi, \pi)$，类似地总能保证 $\tilde{S}_n(x) \rightrightarrows f(x), x \in I$。
+
+#### 命题：Fejér 和的点收敛性
+
+内容：设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积。若 $f$ 在 $x_0$ 处的左右极限均存在且有限，则
+
+$$
+\lim_{n \to +\infty} \tilde{S}_n(x_0) = \frac{f(x_0^+) + f(x_0^-)}{2}
+$$
+
+证明：
+
+- 任给 $\eta \in \mathbb{R}$，有
+
+$$
+\tilde{S}_n(x_0) - \eta = \frac{1}{\pi} \int_0^{\pi} G_{\eta}(t) \Phi_n(t) \text{d} t
+$$
+
+- 取 $\eta = \dfrac{f(x_0^+) + f(x_0^-)}{2}$，则 $\displaystyle\lim_{t \to 0^+} G_{\eta}(t) = 0$。
+- 给定 $\epsilon > 0$，取 $\delta \in (0, \pi)$ 使得
+
+$$
+\forall t \in (0, \delta), |G_{\eta}(t)| < \epsilon
+$$
+
+- 于是
+
+$$
+\begin{aligned}
+|\tilde{S}_n(x_0) - \eta| &\leq \frac{\epsilon}{\pi} \int_0^{\delta} \Phi_n(t) \text{d} t + \frac{1}{\pi} \int_{\delta}^{\pi} |G_{\eta}(t)| \Phi_n(t) \text{d} t \\
+&< \frac{\epsilon}{2} + \frac{1}{2(n + 1) \pi \sin^2 \frac{\delta}{2}} \int_{\delta}^{\pi} |G_{\eta}(t)| \text{d} t
+\end{aligned}
+$$
+
+- 注意 $f$ 在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积意味着 $\displaystyle\int_{\delta}^{\pi} |G_{\eta}(t)| \text{d} t$ 存在且有限，故当 $n$ 充分大时右边一项 $\leq \dfrac{\epsilon}{2}$，此时即有 $|\tilde{S}_n(x_0) - \eta| < \epsilon$。总之
+
+$$
+\lim_{n \to +\infty} \tilde{S}_n(x_0) = \eta = \frac{f(x_0^+) + f(x_0^-)}{2}
+$$
+
+#### 推论：普通 Fourier 级数的收敛值唯一性
+
+内容：
+
+- 设 $f$ 为 $2 \pi$ 周期函数，在 $[-\pi, \pi]$ 上 Riemann 可积或广义绝对可积。若 $\displaystyle\lim_{n \to +\infty} S_n(x_0)$ 收敛，$f$ 在 $x_0$ 处的左右极限均存在且有限，则
+
+$$
+\lim_{n \to +\infty} S_n(x_0) = \frac{f(x_0^+) + f(x_0^-)}{2}
+$$
+
+- 特别地，若 $f$ 在 $x_0$ 处连续且 $\displaystyle\lim_{n \to +\infty} S_n(x_0)$ 收敛，则
+
+$$
+\lim_{n \to +\infty} S_n(x_0) = f(x_0)
+$$
+
+证明：由上一命题及 Cauchy 命题即得。
+
+### Fourier 级数的一致收敛性
+
+#### 一致 Riemann-Lebesgue 引理
+
+内容：设 $f$ 在 $[A, B]$ 上 Riemann 可积或广义绝对可积，则
+
+$$
+\lim_{p \to +\infty} \sup_{A \leq a \leq b \leq B} \left| \int_a^b f(t) \sin pt \text{d} t \right| = \lim_{p \to +\infty} \sup_{A \leq a \leq b \leq B} \left| \int_a^b f(t) \cos pt \text{d} t \right| = 0
+$$
+
+证明：
+
+- 下面只证 $\sin$ 的情形，$\cos$ 的情形是同理的。
+- 令 $F(x) = \displaystyle\int_A^x |f(t)| \text{d} t$，由（广义）绝对可积性可知 $F \in C[A, B]$，从而 $F$ 在 $[A, B]$ 上一致连续，同时 $F$ 在 $[A, B]$ 上单调递增。
+- 任给 $\epsilon > 0$，由 $F$ 的一致连续性可取 $\delta > 0$，使得只要 $A \leq a \leq b \leq B$ 满足 $b - a < \delta$，就有 $F(b) - F(a) < \dfrac{\epsilon}{3}$，于是对任意 $p \in \mathbb{R}$ 皆有
+
+$$
+\left| \int_a^b f(t) \sin pt \text{d} t \right| \leq \int_a^b |f(t)| \text{d} t = F(b) - F(a) < \frac{\epsilon}{3}
+$$
+
+- 任取分割 $A = t_0 < \cdots < t_n = B$，使得每一段长度均 $< \delta$。对于所有以分割点为端点的区间 $[t_i, t_j]$，分别使用通常的 Riemann-Lebesgue 引理，由于这样的区间只有有限个，取所有阈值中的最大者 $P \in \mathbb{R}$，使得
+
+$$
+\forall p > P, \forall 0 \leq i \leq j \leq n, \left| \int_{t_i}^{t_j} f(t) \sin pt \text{d} t \right| < \frac{\epsilon}{3}
+$$
+
+- 任给 $[a, b] \subset [A, B]$：
+- - (1) 若 $a, b$ 落在同一段 $[t_{i - 1}, t_i]$ 中，有 $\displaystyle\left| \int_a^b f(t) \sin pt \text{d} t \right| < \frac{\epsilon}{3} < \epsilon$。
+- - (2) 若 $a, b$ 落在不同段 $[t_{i - 1}, t_i], [t_{j - 1}, t_j]$ 中，有
+
+$$
+\left| \int_a^b f(t) \sin pt \text{d} t \right| \leq \left| \int_a^{t_i} f(t) \sin pt \text{d} t \right| + \left| \int_{t_i}^{t_{j - 1}} f(t) \sin pt \text{d} t \right| + \left| \int_{t_{j - 1}}^b f(t) \sin pt \text{d} t \right| < \epsilon
+$$
+
+- 综上，由 $\epsilon$ 的任意性即明所欲证。
+
+#### 推论：含平移参数的一致 Riemann-Lebesgue 引理
+
+内容：
+
+- 设 $f$ 在 $[A, B]$ 上 Riemann 可积或广义绝对可积，则
+
+$$
+\int_a^b f(x \pm t) \sin pt \text{d} t \rightrightarrows 0, \quad \int_a^b f(x \pm t) \cos pt \text{d} t \rightrightarrows 0
+$$
+
+- 正号情形要求 $[x + a, x + b] \subset [A, B]$，负号情形要求 $[x - b, x - a] \subset [A, B]$；这里的收敛分别对所有满足相应条件的 $(a, b, x)$ 一致。
+
+证明：
+
+- 下面只证正号的情形，负号的情形是同理的。
+- 考虑使用和差化积公式：
+
+$$
+\begin{aligned}
+& \left| \int_a^b f(x + t) \sin pt \text{d} t \right| \\
+= \ & \left| \int_{x + a}^{x + b} f(u) \sin(pu - px) \text{d} u \right| &\quad (\text{换元 } u = x + t) \\
+= \ & \left| \cos px \int_{x + a}^{x + b} f(u) \sin pu \text{d} u - \sin px \int_{x + a}^{x + b} f(u) \cos pu \text{d} u \right| \\
+\leq \ & \left| \int_{x + a}^{x + b} f(u) \sin pu \text{d} u \right| + \left| \int_{x + a}^{x + b} f(u) \cos pu \text{d} u \right|
+\end{aligned}
+$$
+
+- 由一致 Riemann-Lebesgue 引理可知二者皆关于 $[x + a, x + b] \subset [A, B]$ 一致趋于 $0$，进而易证。
+
+#### 引理：有界变差乘子
+
+内容：
+
+- 设 $f$ 在 $[A, B]$ 上 Riemann 可积或广义绝对可积，$g \in BV[A, B]$，则
+
+$$
+\int_a^b f(x \pm t) g(t) \sin pt \text{d} t, \quad \int_a^b f(x \pm t) g(t) \cos pt \text{d} t \rightrightarrows 0
+$$
+
+- 这里的收敛对所有满足 $[a, b] \subset [A, B]$，且正号时 $[x + a, x + b] \subset [A, B]$、负号时 $[x - b, x - a] \subset [A, B]$ 的 $(a, b, x)$ 一致。
+
+证明：
+
+- 由有界变差函数的单调函数分解及积分的线性性，不妨设 $g$ 单调递增。下面只证 $\sin$ 与正号的情形，令
+
+$$
+E(p) = \sup_{(a, b, x) : [a, b], [x + a, x + b] \subset [A, B]} \left| \int_a^b f(x + t) \sin pt \text{d} t \right|
+$$
+
+- 由上一推论可知 $\displaystyle\lim_{p \to +\infty} E(p) = 0$。
+- 对于 $f \in R[A, B]$ 的情形，由积分第二中值定理可知
+
+$$
+\begin{aligned}
+& \left| \int_a^b f(x + t) g(t) \sin pt \text{d} t \right| \\
+= \ & \left| g(a) \int_a^{\xi} f(x + t) \sin pt \text{d} t + g(b) \int_{\xi}^b f(x + t) \sin pt \text{d} t \right| &\quad (\xi \in [a, b]) \\
+\leq \ & (|g(a)| + |g(b)|) E(p) \\
+\leq \ & 2 \|g\|_{\infty} E(p) \to 0 &\quad (p \to +\infty)
+\end{aligned}
+$$
+
+- 至于 $f$ 在 $[A, B]$ 上广义绝对可积的情形，不妨设 $A$ 为唯一的瑕点，利用 $g(t) \sin pt$ 的有界性，同 Riemann-Lebesgue 引理中对瑕点的处理即证。
+
+这里取有界变差版本的条件实际上是便于利用 **第二中值定理** 进行放缩；但事实上更一般的结论也是成立的。
+
+#### 引理：Riemann 可积乘子
+
+内容：
+
+- 设 $f$ 在 $[A, B]$ 上 Riemann 可积或广义绝对可积，$g \in R[A, B]$，则
+
+$$
+\int_a^b f(x \pm t) g(t) \sin pt \text{d} t, \quad \int_a^b f(x \pm t) g(t) \cos pt \text{d} t \rightrightarrows 0
+$$
+
+- 这里的收敛对所有满足 $[a, b] \subset [A, B]$，且正号时 $[x + a, x + b] \subset [A, B]$、负号时 $[x - b, x - a] \subset [A, B]$ 的 $(a, b, x)$ 一致。
+
+证明：
+
+- 下面只证 $\sin$ 与正号的情形，其余情形是同理的。对于 $f \in R[A, B]$ 的情形，任给 $[A, B]$ 上的阶梯函数 $s$，估计误差
+
+$$
+\left| \int_a^b f(x + t) g(t) \sin pt \text{d} t - \int_a^b s(x + t) g(t) \sin pt \text{d} t \right| \leq \|f - s\|_1 \|g\|_{\infty}
+$$
+
+- 由 $g \in R[A, B]$ 可知 $g$ 有界，而阶梯逼近指出 $\|f - s\|_1$ 可以任意小。
+- 记 $I_i = [t_{i - 1}, t_i]$。对于分割 $A = t_0 < \cdots < t_n = B$ 和 $c_1, \cdots, c_n \in \mathbb{R}$ 所确定的阶梯函数 $s = \displaystyle\sum_{i = 1}^n c_i \mathbf{1}_{I_i}$，有
+
+$$
+\int_a^b s(x + t) g(t) \sin pt \text{d} t = \sum_{i = 1}^n c_i \int_{[a, b] \cap (I_i - x)} g(t) \sin pt \text{d} t
+$$
+
+- 一致 Riemann-Lebesgue 引理指出，所有非空交集区间 $[a, b] \cap (I_i - x)$ 对应的积分一致趋于 $0$，故
+
+$$
+\int_a^b s(x + t) g(t) \sin pt \text{d} t \rightrightarrows 0
+$$
+
+- 进而明所欲证。
+- 对于 $f$ 在 $[A, B]$ 上广义绝对可积的情形，可先挖去瑕点附近的充分小邻域，并将函数在挖去的部分置零，再对所得 Riemann 可积函数作阶梯逼近。由广义绝对可积性可知，仍可使逼近误差的 $L^1$ 范数任意小，故同理可证。
+
+#### 引理：带权 Dirichlet 的一致版本
+
+内容：设 $f \in C[A, B]$ 单调递增，$A < a < b < B$，令 $h_0 = \min\{a - A, B - b\}$，则对任意固定的 $h^* \in (0, h_0]$，当 $p \to +\infty$ 有
+
+$$
+\int_0^h f(x \pm t) \frac{\sin pt}{t} \text{d} t \rightrightarrows \frac{\pi}{2} f(x), x \in [a, b], h \in [h^*, h_0]
+$$
+
+证明：
+
+- 令 $g_x(t) = f(x \pm t) - f(x)$，则
+
+$$
+\begin{aligned}
+& \left| \int_0^h f(x \pm t) \frac{\sin pt}{t} \text{d} t - \frac{\pi}{2} f(x) \right| \\
+= \ & \left| \int_0^h g_x(t) \frac{\sin pt}{t} \text{d} t + f(x) \left( \int_0^h \frac{\sin pt}{t} \text{d} t - \frac{\pi}{2} \right) \right| \\
+\leq \ & \left| \int_0^h g_x(t) \frac{\sin pt}{t} \text{d} t \right| + \|f\|_{\infty} \left| \int_0^{ph} \frac{\sin u}{u} \text{d} u - \frac{\pi}{2} \right| &\quad (\text{换元 } u = pt)
+\end{aligned}
+$$
+
+- 注意 $ph \geq ph^* \to +\infty \ (p \to +\infty)$ 关于 $x, h$ 一致，而由 $f \in C[A, B]$ 可知 $\|f\|_{\infty}$ 有限，故后者一致趋于零。
+- 至于前者，首先由 Dirichlet 积分收敛可知
+
+$$
+\exists M > 0, \text{s.t. } \forall 0 \leq p \leq q, \left| \int_p^q \frac{\sin u}{u} \text{d} u \right| \leq M
+$$
+
+- 任给 $\epsilon > 0$，由 $f$ 的一致连续性可取 $\delta \in (0, h^*)$，使得
+
+$$
+\forall x \in [a, b], |g_x(\delta)| < \frac{\epsilon}{2M}
+$$
+
+- 于是有
+
+$$
+\begin{aligned}
+& \left| \int_0^h g_x(t) \frac{\sin pt}{t} \text{d} t \right| \\
+\leq \ & \left| \int_0^{\delta} g_x(t) \frac{\sin pt}{t} \text{d} t \right| + \left| \int_{\delta}^h g_x(t) \frac{\sin pt}{t} \text{d} t \right| \\
+= \ & |g_x(\delta)| \left| \int_{p \xi}^{p \delta} \frac{\sin u}{u} \text{d} u \right| + \left| \int_{\delta}^h g_x(t) \frac{\sin pt}{t} \text{d} t \right| &\quad (\xi \in [0, \delta]; \text{换元 } u = pt) \\
+< \ & \frac{\epsilon}{2} + \left| \int_{\delta}^h g_x(t) \frac{\sin pt}{t} \text{d} t \right|
+\end{aligned}
+$$
+
+- 最后将后者分成两部分：
+
+$$
+\int_{\delta}^h g_x(t) \frac{\sin pt}{t} \text{d} t = \int_{\delta}^h f(x \pm t) \frac{\sin pt}{t} \text{d} t - f(x) \int_{\delta}^h \frac{\sin pt}{t} \text{d} t
+$$
+
+- - 对第一项，注意 $\dfrac{1}{t} \in BV[\delta, h_0]$。将 $f$ 连续延拓，并将 $\dfrac{1}{t}$ 在 $[\delta, h_0]$ 外作有界变差延拓，使二者定义在同一个包含所需积分区间的公共区间上，即可由有界变差乘子引理得知该项关于 $x, h$ 一致趋于 $0$。
+- - 对第二项，由 $f$ 的有界性以及一致 Riemann-Lebesgue 引理对所有子区间 $[\delta, h] \subset [\delta, h_0]$ 的一致性，可知其也关于 $x, h$ 一致趋于 $0$。
+- 综上明所欲证。
