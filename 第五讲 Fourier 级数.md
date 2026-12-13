@@ -1459,7 +1459,14 @@ $$
 \frac{A_0}{2} + \sum_{k = 1}^{+\infty} (A_k \cos kx + B_k \sin kx) \rightrightarrows F(x), x \in \mathbb{R}
 $$
 
-- 接下来只需确定这些系数的值。对 $k \in \mathbb{N}_+$，由广义分部积分公式可知
+- 接下来只需确定这些系数的值。若 $q \in R[-\pi, \pi]$，任给 $\varphi \in C^1[-\pi, \pi]$，注意 $F, \varphi$ 分别为 $q, \varphi'$ 的变上限积分（至多相差常数），故由广义分部积分公式可知
+
+$$
+\int_{-\pi}^{\pi} F(t) \varphi'(t) \text{d} t = \left. F(t) \varphi(t) \right|_{-\pi}^{\pi} - \int_{-\pi}^{\pi} q(t) \varphi(t) \text{d} t
+$$
+
+- 若 $q$ 广义绝对可积，则以其各瑕点为分点，在每个小区间内部的闭子区间上应用上述公式。再令积分端点趋于各分点，由 $F, \varphi$ 的连续性及 $q \varphi$ 的绝对可积性，逐段相加即得上式。
+- 对 $k \in \mathbb{N}_+$，由此可知
 
 $$
 \begin{aligned}
@@ -1559,7 +1566,7 @@ $$
 设 $\{f_n\} \subset L^2[a, b]$，$f \in L^2[a, b]$，称 $f_n$ 均方收敛于 $f$，若
 
 $$
-\lim_{n \to +\infty} \int_a^b (f_n(x) - f(x))^2 \text{d} x = 0
+\lim_{n \to +\infty} \|f_n - f\|_2^2 = \lim_{n \to +\infty} \int_a^b (f_n(x) - f(x))^2 \text{d} x = 0
 $$
 
 记作 $f_n(x) \to f(x) \text{ in } L^2[a, b]$。
@@ -1615,3 +1622,405 @@ $$
 $$
 
 - 开方即得 $\|f + g\|_2 \leq \|f\|_2 + \|g\|_2$。
+
+------
+
+下面讨论平方可积函数的均方最佳逼近。记
+
+$$
+\mathcal{T}_n = \text{span}(1, \cos x, \sin x, \cdots, \cos nx, \sin nx)
+$$
+
+#### 定理：Fourier 均方最佳逼近
+
+内容：
+
+- 设 $f \in L^2[-\pi, \pi]$，$S_n(x)$ 为其 Fourier 级数的部分和函数，则 $S_n$ 是 $f$ 在 $\mathcal{T}_n$ 上的均方误差最小者，即
+
+$$
+\forall T_n \in \mathcal{T}_n, \|f - S_n\|_2^2 \leq \|f - T_n\|_2^2
+$$
+
+- 且取等当且仅当 $T_n = S_n$。
+
+证明：
+
+- 任取 $T_n = \dfrac{\alpha_0}{2} + \displaystyle\sum_{k = 1}^n (\alpha_k \cos kx + \beta_k \sin kx) \in \mathcal{T}_n$，则
+
+$$
+f - T_n = (f - S_n) + (S_n - T_n)
+$$
+
+- 注意 $T_n - S_n \in \mathcal{T}_n$，而由三角函数系的正交性可知 $S_n - f$ 与 $\mathcal{T}_n$ 正交，于是
+
+$$
+\begin{aligned}
+\|f - T_n\|_2^2 &= \|f - S_n\|_2^2 + \|S_n - T_n\|_2^2 \\
+&= \|f - S_n\|_2^2 + \frac{\pi}{2}(a_0 - \alpha_0)^2 + \pi \sum_{k = 1}^n ((a_k - \alpha_k)^2 + (b_k - \beta_k)^2) \\
+&\geq \|f - S_n\|_2^2
+\end{aligned}
+$$
+
+- 且取等当且仅当 $\alpha_0 = a_0; \forall 1 \leq k \leq n, \alpha_k = a_k, \beta_k = b_k$，即 $T_n = S_n$。
+
+#### 推论：均方误差单调
+
+内容：设 $f \in L^2[-\pi, \pi]$，$n < m$，则 $\|f - S_m\|_2^2 \leq \|f - S_n\|_2^2$。
+
+证明：注意 $S_n \in \mathcal{T}_n \subset \mathcal{T}_m$，由 $\mathcal{T}_m$ 中的最佳均方逼近为 $S_m$ 即证。
+
+#### 推论：Bessel 不等式
+
+内容：
+
+- 设 $f \in L^2[-\pi, \pi]$，则对 $n \in \mathbb{N}$ 有
+
+$$
+\frac{a_0^2}{2} + \sum_{k = 1}^n (a_k^2 + b_k^2) \leq \frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) \text{d} x
+$$
+
+- 特别地，下列正项级数收敛
+
+$$
+\frac{a_0^2}{2} + \sum_{k = 1}^{+\infty} (a_k^2 + b_k^2) \leq \frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) \text{d} x
+$$
+
+证明：
+
+- 对于给定的 $n$：
+
+$$
+\begin{aligned}
+0 &\leq \|f - S_n\|_2^2 \\
+&= \int_{-\pi}^{\pi} \left( f(x) - \frac{a_0}{2} - \sum_{k = 1}^n (a_k \cos kx + b_k \sin kx) \right)^2 \text{d} x \\
+&= \int_{-\pi}^{\pi} f^2(x) \text{d} x +\int_{-\pi}^{\pi} \frac{a_0^2}{4} \text{d} x + \sum_{k = 1}^n \int_{-\pi}^{\pi} (a_k^2 \cos^2 kx + b_k^2 \sin^2 kx) \text{d} x \\
+&- \int_{-\pi}^{\pi} a_0 f(x) \text{d} x - 2 \sum_{k = 1}^n \int_{-\pi}^{\pi} (a_k f(x) \cos kx + b_k f(x) \sin kx) \text{d} x &\quad (\text{三角函数系的正交性}) \\
+&= \int_{-\pi}^{\pi} f^2(x) \text{d} x - \pi \left( \frac{a_0^2}{2} + \sum_{k = 1}^n (a_k^2 + b_k^2) \right)
+\end{aligned}
+$$
+
+- 移项即证。再取上确界即证得正项级数收敛。
+
+#### 定理：导函数可积条件
+
+内容：设 $2 \pi$ 周期函数 $f \in D[-\pi, \pi]$，$f' \in R[-\pi, \pi]$，则 $f$ 的 Fourier 级数在 $\mathbb{R}$ 上绝对一致收敛到 $f$。
+
+证明：
+
+- 由于 $f' \in R[-\pi, \pi]$，可见 $f' \in L^2[-\pi, \pi]$。记 $f'$ 的 Fourier 系数为 $\alpha_0, \alpha_k, \beta_k$，则由逐项微分的系数公式可知
+
+$$
+\begin{aligned}
+\alpha_0 &= 0 \\
+\alpha_k = kb_k, &\quad k \in \mathbb{N}_+ \\
+\beta_k = -ka_k, &\quad k \in \mathbb{N}_+
+\end{aligned}
+$$
+
+- 对 $f'$ 使用 Bessel 不等式，可知
+
+$$
+\sum_{k = 1}^{+\infty} k^2(a_k^2 + b_k^2) = \sum_{k = 1}^{+\infty} (\alpha_k^2 + \beta_k^2) \leq \frac{1}{\pi} \int_{-\pi}^{\pi} (f'(x))^2 \text{d} x < +\infty
+$$
+
+- 又由 Cauchy 不等式可知
+
+$$
+\sum_{k = 1}^{+\infty} \sqrt{a_k^2 + b_k^2} \leq \sqrt{\sum_{k = 1}^{+\infty} k^2(a_k^2 + b_k^2)} \cdot \sqrt{\sum_{k = 1}^{+\infty} \frac{1}{k^2}} < +\infty
+$$
+
+- 由于 Fourier 级数逐项 $|a_k \cos kx + b_k \sin kx| \leq \sqrt{a_k^2 + b_k^2}$，由 Weierstrass 判别法即得 $f$ 的 Fourier 级数在 $\mathbb{R}$ 上绝对一致收敛。
+- 最后，由点收敛的可导条件就得到 $f$ 的 Fourier 级数在 $\mathbb{R}$ 上绝对一致收敛到 $f$。
+
+#### 引理：三角多项式的均方稠密性
+
+内容：设 $f \in L^2[-\pi, \pi]$，则任给 $\epsilon > 0$，存在 $N \in \mathbb{N}$ 及 $T \in \mathcal{T}_N$，使得 $\|f - T\|_2 < \epsilon$。
+
+证明：
+
+- 由 $\displaystyle\int_{-\pi}^{\pi} f^2(x) \text{d} x$ 收敛，可在各瑕点附近取不交的小区间 $\{[l_i, r_i]\}_{i = 1}^m$ 将其包含，令 $g$ 在这些区间中为 $0$、在区间外与 $f$ 一致，使得
+
+$$
+\sum_{i = 1}^m \int_{l_i}^{r_i} f^2(x) \text{d} x < \left( \frac{\epsilon}{4} \right)^2
+$$
+
+- 且 $g \in R[-\pi, \pi]$，则 $\|f - g\|_2 < \dfrac{\epsilon}{4}$。
+- 设 $m = \displaystyle\inf_{x \in [-\pi, \pi]} g(x), M = \sup_{x \in [-\pi, \pi]} g(x)$。对 $g$ 做分段线性逼近 $h$，使得 $\displaystyle\int_{-\pi}^{\pi} |g(x) - h(x)| \text{d} x < \frac{(\frac{\epsilon}{4})^2}{\max(M - m, 1)}$，且 $m \leq h \leq M$，于是
+
+$$
+\|g - h\|_2^2 = \int_{-\pi}^{\pi} (g(x) - h(x))^2 \text{d} x \leq (M - m) \int_{-\pi}^{\pi} |g(x) - h(x)| \text{d} x < \left( \frac{\epsilon}{4} \right)^2
+$$
+
+- 故 $h \in C[-\pi, \pi]$，且 $\|g - h\|_2 < \dfrac{\epsilon}{4}$。任取 $\mu \in [m, M]$ 及 $0 < d < \min \left( \dfrac{1}{2} \left( \dfrac{\epsilon}{4 \max(M - m, 1)} \right)^2, \pi \right)$，令
+
+$$
+p(x) = \begin{cases}
+\mu + \dfrac{x + \pi}{d} (h(-\pi + d) - \mu), &\quad x \in [-\pi, -\pi + d) \\
+\mu + \dfrac{\pi - x}{d} (h(\pi - d) - \mu), &\quad x \in (\pi - d, \pi] \\
+h(x), &\quad \text{otherwise}
+\end{cases}
+$$
+
+- 则 $p \in C[-\pi, \pi]$，$p(\pi) = p(-\pi)$，且
+
+$$
+\|h - p\|_2^2 \leq 2d(M - m)^2 < \left( \frac{\epsilon}{4} \right)^2
+$$
+
+- 故 $\|h - p\|_2 < \dfrac{\epsilon}{4}$，并可以将 $p$ 延拓为 $\mathbb{R}$ 上的连续函数。
+- 最后，对 $p$ 应用 Weierstrass 第二逼近定理，取一致逼近误差小于 $\dfrac{\epsilon}{4 \sqrt{2 \pi}}$，即可取得三角多项式 $T \in \mathcal{T}_N \ (N \in \mathbb{N})$，使得
+
+$$
+\|p - T\|_2 \leq \sqrt{2 \pi} \sup_{x \in [-\pi, \pi]} |p(x) - T(x)| < \frac{\epsilon}{4}
+$$
+
+- 总之，由 Minkowski 不等式即得
+
+$$
+\|f - T\|_2 \leq \|f - g\|_2 + \|g - h\|_2 + \|h - p\|_2 + \|p - T\|_2 < \epsilon
+$$
+
+#### 定理：Fourier 级数的均方收敛
+
+内容：设 $f \in L^2[-\pi, \pi]$，则 $S_n(x) \to f(x) \text{ in } L^2[-\pi, \pi]$。
+
+证明：
+
+- 任给 $\epsilon > 0$，由三角多项式的均方稠密性可取 $T \in \mathcal{T}_N$，使得 $\|f - T\|_2 < \epsilon$。
+- 固定 $T$，则任给 $n > N$，由 $T \in \mathcal{T}_N \subset \mathcal{T}_n$ 及均方最佳逼近定理可知
+
+$$
+\|f - S_n\|_2 \leq \|f - T\|_2 < \epsilon
+$$
+
+- 故 $S_n(x) \to f(x) \text{ in } L^2[-\pi, \pi]$。
+
+#### 推论：Parseval 等式
+
+内容：设 $f \in L^2[-\pi, \pi]$，则
+
+$$
+\frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) \text{d} x = \frac{a_0^2}{2} + \sum_{k = 1}^{+\infty} (a_k^2 + b_k^2)
+$$
+
+证明：
+
+- 由 Bessel 不等式的推导整理得
+
+$$
+\frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) \text{d} x = \left( \frac{a_0^2}{2} + \sum_{k = 1}^n (a_k^2 + b_k^2) \right) + \frac{1}{\pi} \int_{-\pi}^{\pi} (f(x) - S_n(x))^2 \text{d} x
+$$
+
+- 令 $n \to +\infty$，由 $S_n(x) \to f(x) \text{ in } L^2[-\pi, \pi]$ 可知均方误差趋于 $0$，明所欲证。
+
+[例 12] $\displaystyle\sum_{n = 1}^{+\infty} \frac{\cos nx}{\sqrt{n}}$ 不是任何平方可积函数的 Fourier 级数，因为 $\displaystyle\sum_{n = 1}^{+\infty} \frac{1}{n}$ 发散。
+
+#### 推论：Fourier 系数相等 $\Rightarrow L^1$ 意义下相等
+
+内容：设 $f, g \in L^2[-\pi, \pi]$，若 $f, g$ 的 Fourier 级数相同，则 $\displaystyle\int_{-\pi}^{\pi} |f(x) - g(x)| \text{d} x = 0$。
+
+证明：
+
+- 对 $f - g$ 使用 Parseval 等式，再由 Cauchy 不等式可知
+
+$$
+\left( \int_{-\pi}^{\pi} |f(x) - g(x)| \text{d} x \right)^2 \leq 2 \pi \int_{-\pi}^{\pi} (f(x) - g(x))^2 \text{d} x = 0
+$$
+
+- 由平方的非负性即得 $\displaystyle\int_{-\pi}^{\pi} |f(x) - g(x)| \text{d} x = 0$。
+
+#### 定理：广义 Parseval 等式
+
+内容：设 $f, g \in L^2[-\pi, \pi]$，二者的 Fourier 系数分别为 $a_0, (a_k)_{k \in \mathbb{N}_+}, (b_k)_{k \in \mathbb{N}_+}$ 和 $\alpha_0, (\alpha_k)_{k \in \mathbb{N}_+}, (\beta_k)_{k \in \mathbb{N}_+}$，则
+
+$$
+\frac{1}{\pi} \int_{-\pi}^{\pi} f(x) g(x) \text{d} x = \frac{a_0 \alpha_0}{2} + \sum_{k = 1}^{+\infty} (a_k \alpha_k + b_k \beta_k)
+$$
+
+证明：
+
+- 由 Cauchy 不等式可知 $fg$ 在 $[-\pi, \pi]$ 上绝对可积，而右边的级数绝对收敛，这是因为
+
+$$
+\begin{aligned}
+\sum_{k = 1}^{+\infty} |a_k \alpha_k + b_k \beta_k| &\leq \sum_{k = 1}^{+\infty} |a_k \alpha_k| + \sum_{k = 1}^{+\infty} |b_k \beta_k| \\
+&\leq \sqrt{\sum_{k = 1}^{+\infty} a_k^2} \cdot \sqrt{\sum_{k = 1}^{+\infty} \alpha_k^2} + \sqrt{\sum_{k = 1}^{+\infty} b_k^2} \cdot \sqrt{\sum_{k = 1}^{+\infty} \beta_k^2} \\
+&\leq 2 \sqrt{\sum_{k = 1}^{+\infty} (a_k^2 + b_k^2)} \cdot \sqrt{\sum_{k = 1}^{+\infty} (\alpha_k^2 + \beta_k^2)} \\
+&< +\infty &\quad (\text{Bessel 不等式})
+\end{aligned}
+$$
+
+- 分别对 $f + g, f - g$ 使用 Parseval 等式，由系数的线性性将两式相减即得
+
+$$
+\begin{aligned}
+& \frac{4}{\pi} \int_{-\pi}^{\pi} f(x) g(x) \text{d} x \\
+= \ & \frac{1}{\pi} \int_{-\pi}^{\pi} (f(x) + g(x))^2 \text{d} x - \frac{1}{\pi} \int_{-\pi}^{\pi} (f(x) - g(x))^2 \text{d} x \\
+= \ & \left( \frac{(a_0 + \alpha_0)^2}{2} + \sum_{k = 1}^{+\infty} ((a_k + \alpha_k)^2 + (b_k + \beta_k)^2) \right) \\
+- \ & \left( \frac{(a_0 - \alpha_0)^2}{2} + \sum_{k = 1}^{+\infty} ((a_k - \alpha_k)^2 + (b_k - \beta_k)^2) \right) \\
+= \ & 4 \left( \frac{a_0 \alpha_0}{2} + \sum_{k = 1}^{+\infty} (a_k \alpha_k + b_k \beta_k) \right)
+\end{aligned}
+$$
+
+- 最后除以 $4$ 即证。
+
+#### 推论：平方可积函数的逐项积分公式
+
+内容：设 $f$ 为 $2 \pi$ 周期函数，$f \in L^2[-\pi, \pi]$，若 $f(x) \sim \dfrac{a_0}{2} + \displaystyle\sum_{k = 1}^{+\infty} (a_k \cos kx + b_k \sin kx)$，则对 $[a, b] \subset [-\pi, \pi]$ 有
+
+$$
+\int_a^b f(t) \text{d} t = \frac{a_0 (b - a)}{2} + \sum_{k = 1}^{+\infty} \left( a_k \frac{\sin kb - \sin ka}{k} + b_k \frac{\cos ka - \cos kb}{k} \right)
+$$
+
+证明：
+
+- 观察到
+
+$$
+\int_a^b f(t) \text{d} t = \int_{-\pi}^{\pi} f(t) \chi_{[a, b]}(t) \text{d} t
+$$
+
+- 又由于 $\chi_{[a, b]}$ 的 Fourier 系数为
+
+$$
+\begin{aligned}
+\alpha_0 &= \frac{b - a}{\pi} \\
+\alpha_k &= \frac{\sin kb - \sin ka}{k \pi} \\
+\beta_k &= \frac{\cos ka - \cos kb}{k \pi}
+\end{aligned}
+$$
+
+- 故由广义 Parseval 等式即得结论。
+
+[例 13] 已知等式 $x^2 = \dfrac{\pi^2}{3} + 4 \displaystyle\sum_{n = 1}^{+\infty} (-1)^n \frac{\cos nx}{n^2}$ 在 $[a, a + 2 \pi]$ 上成立，求 $a$ 的值，并由此求出 $\displaystyle\sum_{n = 1}^{+\infty} \frac{(-1)^{n - 1}}{n^2}$ 和 $\displaystyle\sum_{n = 1}^{+\infty} \frac{1}{n^4}$ 的闭式。
+
+由右侧三角级数的周期性可知 $a^2 = (a + 2 \pi)^2$，故 $a = -\pi$。
+
+随后令 $x = 0$ 即得 $0 = \dfrac{\pi^2}{3} + 4 \displaystyle\sum_{n = 1}^{+\infty} \frac{(-1)^n}{n^2}$，整理可得
+
+$$
+\sum_{n = 1}^{+\infty} \frac{(-1)^{n - 1}}{n^2} = \frac{\pi^2}{12}
+$$
+
+再由 Parseval 等式即得 $\dfrac{2 \pi^4}{5} = \dfrac{1}{\pi} \displaystyle\int_{-\pi}^{\pi} x^4 \text{d} x = \dfrac{2 \pi^4}{9} + 16 \sum_{n = 1}^{+\infty} \frac{1}{n^4}$，整理可得
+
+$$
+\sum_{n = 1}^{+\infty} \frac{1}{n^4} = \frac{\pi^4}{90}
+$$
+
+### 复数项级数与 Euler 公式
+
+#### 定义：复数项级数的收敛
+
+设 $z_n = u_n + \text{i} v_n \in \mathbb{C}$，其中 $u_n, v_n \in \mathbb{R}$。若实数项级数 $\displaystyle\sum_{n = 0}^{+\infty} u_n, \sum_{n = 0}^{+\infty} v_n$ 分别收敛到 $u, v$，则称 $\displaystyle\sum_{n = 0}^{+\infty} z_n$ 收敛，并定义
+
+$$
+\sum_{n = 0}^{+\infty} z_n = u + \text{i} v
+$$
+
+记 $S_N = \displaystyle\sum_{n = 0}^N z_n$，由于
+
+$$
+|S_N - (u + \text{i} v)|^2 = (\text{Re } S_N - u)^2 + (\text{Im } S_N - v)^2
+$$
+
+可见上述定义等价于复平面中的部分和序列按模收敛。
+
+#### 命题：绝对收敛蕴涵收敛
+
+内容：若实数项级数 $\displaystyle\sum_{n = 0}^{+\infty} |z_n|$ 收敛，则复数项级数 $\displaystyle\sum_{n = 0}^{+\infty} z_n$ 收敛。
+
+证明：由 $|u_n|, |v_n| \leq |z_n|$ 可知两个实数项级数均绝对收敛、进而分别收敛，故由定义即得原复数项级数收敛。
+
+#### 定义：复指数函数
+
+给定 $z \in \mathbb{C}$，由于实数项级数 $\displaystyle\sum_{n = 0}^{+\infty} \dfrac{|z|^n}{n!} = e^{|z|}$ 收敛，以下定义对所有复数有意义：
+
+$$
+e^z \triangleq \sum_{n = 0}^{+\infty} \frac{z^n}{n!}
+$$
+
+且在 $\mathbb{R}$ 上与原有的指数函数相容。
+
+#### 定理：Euler 公式
+
+内容：设 $x \in \mathbb{R}$，则：
+
+- (1) $e^{\text{i} x} = \cos x + \text{i} \sin x$。
+- (2) $\cos x = \dfrac{e^{\text{i} x} + e^{-\text{i} x}}{2}, \sin x = \dfrac{e^{\text{i} x} - e^{-\text{i} x}}{2 \text{i}}$。
+
+证明：
+
+- (1) 由绝对收敛可将 $e^{\text{i} x}$ 中的偶数项与奇数项分开，再由 $\cos, \sin$ 的 Taylor 展开式可得
+
+$$
+\begin{aligned}
+e^{\text{i} x} &= \sum_{k = 0}^{+\infty} \frac{(\text{i} x)^{2k}}{(2k)!} + \sum_{k = 0}^{+\infty} \frac{(\text{i} x)^{2k + 1}}{(2k + 1)!} \\
+&= \sum_{k = 0}^{+\infty} \frac{(-1)^k x^{2k}}{(2k)!} + \text{i} \sum_{k = 0}^{+\infty} \frac{(-1)^k x^{2k + 1}}{(2k + 1)!} \\
+&= \cos x + \text{i} \sin x
+\end{aligned}
+$$
+
+- (2) 由 $\cos, \sin$ 的奇偶性可知
+
+$$
+e^{-\text{i} x} = \cos x - \text{i} \sin x
+$$
+
+- 加减整理即得
+
+$$
+\cos x = \frac{e^{\text{i} x} + e^{-\text{i} x}}{2}, \quad \sin x = \frac{e^{\text{i} x} - e^{-\text{i} x}}{2 \text{i}}
+$$
+
+#### Fourier 级数的复数形式
+
+现考虑一般的周期 $T > 0$，令频率 $\omega = \dfrac{2 \pi}{T}$。设 $f$ 的 Fourier 级数为
+
+$$
+f(x) \sim \frac{a_0}{2} + \sum_{n = 1}^{+\infty} (a_n \cos n \omega x + b_n \sin n \omega x)
+$$
+
+其中 $a_n = \dfrac{2}{T} \displaystyle\int_{-\frac{T}{2}}^{\frac{T}{2}} f(t) \cos n \omega t \text{d} t, b_n = \frac{2}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f(t) \sin n \omega t \text{d} t$。将 Euler 公式代入得到
+
+$$
+f(x) \sim \frac{a_0}{2} + \sum_{n = 1}^{+\infty} \left( \frac{a_n - \text{i} b_n}{2} e^{\text{i} n \omega x} + \frac{a_n + \text{i} b_n}{2} e^{-\text{i} n \omega x} \right)
+$$
+
+若令
+
+$$
+c_n = \begin{cases}
+\dfrac{a_0}{2}, &\quad n = 0 \\
+\dfrac{a_n - \text{i} b_n}{2}, &\quad n > 0 \\
+\dfrac{a_{-n} + \text{i} b_{-n}}{2}, &\quad n < 0
+\end{cases}
+$$
+
+则有
+
+$$
+f(x) \sim \sum_{n = -\infty}^{+\infty} c_n e^{\text{i} n \omega x}
+$$
+
+称为 $f$ 的复数形式的 Fourier 级数。
+
+> _Rmk._ 这里的双向求和采用对称部分和的约定，即取部分和
+> $$
+> \tilde{S}_N(x) = \sum_{n = -N}^N c_n e^{\text{i} n \omega x}
+> $$
+> 并以此定义相应的收敛性，故可直接继承实数形式 Fourier 级数的收敛结论。
+
+事实上，利用 Euler 公式容易推知对 $n \in \mathbb{Z}$ 皆有
+
+$$
+c_n = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} f(t) e^{-\text{i} n \omega t} \text{d} t
+$$
+
+同时 $\{e^{\text{i} n \omega t}\}_{n \in \mathbb{Z}}$ 在复内积
+
+$$
+\langle u, v \rangle = \frac{1}{T} \int_{-\frac{T}{2}}^{\frac{T}{2}} u(t) \overline{v(t)} \text{d} t
+$$
+
+下恰好构成模长为 $1$、两两正交的函数系。
